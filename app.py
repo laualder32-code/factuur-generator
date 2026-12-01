@@ -388,12 +388,14 @@ def maak_factuur(uren_data_lijst, client_naam, client_adres, client_postcode,
             value=f"=SUM(I{EERSTE_REG}:I{vrije_rij - 1})")
 
     # BTW percentage en BTW-nummer
-    # Q5 altijd leegmaken: template-formule geeft anders 0
-    ws.cell(row=5, column=17, value="")
+    # Btw-nummer: H5 (linkerpagina) en Q5 (rechterpagina) moeten gelijk zijn.
+    # Zonder btw beide leegmaken — de template-formule =H5 in Q5 zou anders 0 tonen.
     if not btw_verrekenen:
         ws.cell(row=5, column=8, value="")
+        ws.cell(row=5, column=17, value="")
         ws.cell(row=btw_pct_rij, column=9, value=0)
     else:
+        ws.cell(row=5, column=17, value=ws.cell(row=5, column=8).value)
         ws.cell(row=btw_pct_rij, column=9, value=btw_pct / 100)
 
     # BTW-bedrag en totaal expliciet schrijven zodat ze altijd naar de juiste rijen verwijzen
