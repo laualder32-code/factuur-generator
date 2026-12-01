@@ -50,7 +50,7 @@ def lees_urenregistratie(bestand_bytes):
     werk_uren = reis_uren = wacht_uren = totaal_km = 0.0
     datums = []
     activiteiten = []
-    bekende_types = {"worktime", "traveltime", "waitworktime", "worktimeminus lunch"}
+    bekende_types = {"worktime", "traveltime", "waitworktime", "worktimeminus lunch", "traveltimeminuslunch"}
 
     for rij in range(6, 200):
         type_val = ws.cell(row=rij, column=3).value
@@ -88,6 +88,12 @@ def lees_urenregistratie(bestand_bytes):
             werk_uren -= uren
             for act in reversed(activiteiten):
                 if act["type"] == "werk":
+                    act["uren"] -= uren
+                    break
+        elif tl == "traveltimeminuslunch":
+            reis_uren -= uren
+            for act in reversed(activiteiten):
+                if act["type"] == "reis":
                     act["uren"] -= uren
                     break
         elif tl.startswith("worktime"):
